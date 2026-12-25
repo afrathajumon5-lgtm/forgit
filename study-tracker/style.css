@@ -290,22 +290,63 @@ input[type="text"]:focus {
 }
 .dashboard {
     display: flex;
-    flex-direction: row;
     justify-content: center;
-    align-items: stretch;
     gap: 20px;
     flex-wrap: wrap;
     margin: 25px auto;
 }
 
 .dashboard .card {
+    display: flex;
     flex: 1 1 180px;
-    max-width: 220px;
-    background-color: white;
-    padding: 20px;
+    max-width: 250px;
+    align-items: center;
+    gap: 15px;
+    background: white;
+    padding: 22px;
     border-radius: 15px;
-    text-align: center;
+    text-align: left;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.card-icon {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.total-icon {
+    background: #e5f0ff;
+    color: #3979d6;
+}
+
+.completed-icon {
+    background: #e3f7eb;
+    color: #26965c;
+}
+
+.pending-icon {
+    background: #fff0df;
+    color: #d88932;
+}
+
+.dashboard .card h3 {
+    font-size: 14px;
+    margin: 0 0 8px;
+    color: #666;
+}
+
+.dashboard .card p {
+    font-size: 25px;
+    font-weight: bold;
+    margin: 0;
+    color: #333;
 }
 #subjectList .empty-message {
     list-style: none;
@@ -409,4 +450,57 @@ input[type="text"]:focus {
 #subjectList > li > button:hover,
 #subjectList .task-section button:hover {
     background-color: #6749bd;
+}
+
+/* Pomodoro Timer */
+
+.pomodoro-section {
+    background: white;
+    max-width: 400px;
+    margin: 30px auto;
+    padding: 25px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.pomodoro-section h2 {
+    color: #6c63ff;
+    margin-bottom: 8px;
+}
+
+.pomodoro-section p {
+    color: #777;
+}
+
+#timerDisplay {
+    font-size: 55px;
+    font-weight: bold;
+    color: #6c63ff;
+    margin: 20px 0;
+}
+
+.timer-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.timer-buttons button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #6c63ff;
+    color: white;
+    cursor: pointer;
+}
+
+.timer-buttons button:hover {
+    background: #554bd8;
+}
+
+#timerStatus {
+    margin-top: 15px;
+    font-weight: 500;
 }

@@ -288,3 +288,132 @@ function setTaskFilter(filter) {
     taskFilter = filter;
     displaySubjects();
 }
+
+
+
+// Pomodoro Timer
+
+let timerSeconds = 25 * 60;
+let selectedMinutes = 25;
+let timerInterval = null;
+let currentMode = "Focus Time";
+let completedSessions = Number(localStorage.getItem("completedSessions"))||0;
+
+function updateTimerDisplay() {
+    let minutes = Math.floor(timerSeconds / 60);
+    let seconds = timerSeconds % 60;
+
+    document.getElementById("timerDisplay").textContent =
+        String(minutes).padStart(2, "0") + ":" +
+        String(seconds).padStart(2, "0");
+}
+
+function setTimer(minutes, mode) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+
+    selectedMinutes = minutes;
+    currentMode = mode;
+    timerSeconds = minutes * 60;
+
+    updateTimerDisplay();
+
+    document.getElementById("timerStatus").textContent =
+        mode + " selected!";
+}
+
+function startTimer() {
+    if (timerInterval !== null) return;
+
+    document.getElementById("timerStatus").textContent =
+        currentMode + " in progress!";
+
+    timerInterval = setInterval(function () {
+        timerSeconds--;
+        updateTimerDisplay();
+
+        if (timerSeconds <= 0) {
+            playTimerSound();
+            clearInterval(timerInterval);
+            timerInterval = null;
+
+            if (currentMode === "Focus Time") {
+                completedSessions++;
+
+                completedSessions++;
+
+localStorage.setItem("completedSessions", completedSessions);
+
+document.getElementById("sessionCount").textContent =
+    completedSessions;
+
+                if (completedSessions % 4 === 0) {
+                    document.getElementById("timerStatus").textContent =
+                        "Great work! Time for a Long Break! 🎉";
+
+                    alert("Focus session completed! Take a 15-minute break.");
+                    setTimer(15, "Long Break");
+                } else {
+                    document.getElementById("timerStatus").textContent =
+                        "Great work! Time for a Short Break! 🎉";
+
+                    alert("Focus session completed! Take a 5-minute break.");
+                    setTimer(5, "Short Break");
+                }
+            } else {
+                document.getElementById("timerStatus").textContent =
+                    "Break completed! Ready to focus again? 📚";
+
+                alert("Break completed! Time to focus.");
+                setTimer(25, "Focus Time");
+            }
+        }
+    }, 1000);
+}
+
+function pauseTimer() {
+    clearInterval(timerInterval);
+    timerInterval = null;
+
+    document.getElementById("timerStatus").textContent =
+        "Timer paused.";
+}
+
+function resetTimer() {
+    clearInterval(timerInterval);
+    timerInterval = null;
+
+    timerSeconds = selectedMinutes * 60;
+    updateTimerDisplay();
+
+    document.getElementById("timerStatus").textContent =
+        "Ready for " + currentMode + "?";
+}
+document.getElementById("sessionCount").textContent =
+    completedSessions;
+updateTimerDisplay();
+
+function playTimerSound() {
+    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+    const oscillator = audioContext.createOscillator();
+    const gainNode = audioContext.createGain();
+
+    oscillator.connect(gainNode);
+    gainNode.connect(audioContext.destination);
+
+    oscillator.frequency.value = 800;
+    oscillator.type = "sine";
+
+    gainNode.gain.setValueAtTime(0.2, audioContext.currentTime);
+
+    oscillator.start();
+
+    gainNode.gain.exponentialRampToValueAtTime(
+        0.001,
+        audioContext.currentTime + 0.8
+    );
+
+    oscillator.stop(audioContext.currentTime + 0.8);
+}
+

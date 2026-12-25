@@ -10,17 +10,54 @@
         <p>Organize your study tasks!</p>
         <div class="dashboard">
             <div class="card">
-                <h3>Total subjects</h3>
-                <p id="totalCount">0</p>
-            </div>
+    <div class="card-icon total-icon">📘</div>
+    <div>
+        <h3>Total subjects</h3>
+        <p id="totalCount">0</p>
+    </div>
+</div>
             <div class="card">
-                <h3>Completed subjects</h3>
-                <p id="completedCount">0</p>
-            </div>
-            <div class="card">
-                <h3>Pending subjects</h3>
-                <p id="pendingCount">0</p>      
-                </div>
+    <div class="card-icon completed-icon">✓</div>
+    <div>
+        <h3>Completed subjects</h3>
+        <p id="completedCount">0</p>
+    </div>
+</div>
+           <div class="card">
+    <div class="card-icon pending-icon">◷</div>
+    <div>
+        <h3>Pending subjects</h3>
+        <p id="pendingCount">0</p>
+    </div>
+</div>
+
+
+<div class="pomodoro-section">
+    <h2>🍅 Focus Timer</h2>
+    <p>Stay focused and make your study time count!</p>
+
+    <div class="timer-modes">
+        <button onclick="setTimer(0.1, 'Focus Time')">Focus</button>
+        <button onclick="setTimer(5, 'Short Break')">Short Break</button>
+        <button onclick="setTimer(15, 'Long Break')">Long Break</button>
+    </div>
+
+    <div id="timerDisplay">25:00</div>
+
+    <div class="timer-buttons">
+        <button onclick="startTimer()">Start</button>
+        <button onclick="pauseTimer()">Pause</button>
+        <button onclick="resetTimer()">Reset</button>
+    </div>
+
+    <p id="timerStatus">Ready to focus?</p>
+    <p class="session-counter">
+    Completed Focus Sessions: 
+    <span id="sessionCount">0</span>
+</p>
+</div>
+
+
         </div>
         <div class="progress-section">
     <h3>Study Progress</h3>
