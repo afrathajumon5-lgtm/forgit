@@ -340,8 +340,6 @@ function startTimer() {
             if (currentMode === "Focus Time") {
                 completedSessions++;
 
-                completedSessions++;
-
 localStorage.setItem("completedSessions", completedSessions);
 
 document.getElementById("sessionCount").textContent =
