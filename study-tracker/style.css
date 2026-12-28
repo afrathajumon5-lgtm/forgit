@@ -504,3 +504,451 @@ input[type="text"]:focus {
     margin-top: 15px;
     font-weight: 500;
 }
+
+/* Circular Timer */
+
+.timer-ring {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    margin: 20px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.timer-circle {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.timer-track,
+.timer-progress {
+    fill: none;
+    stroke-width: 10;
+}
+
+.timer-track {
+    stroke: #e8e8f5;
+}
+
+.timer-progress {
+    stroke: #6c63ff;
+    stroke-linecap: round;
+    stroke-dasharray: 534.07;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.5s linear;
+}
+
+.timer-ring #timerDisplay {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    font-size: 38px;
+    color: #6c63ff;
+    font-weight: bold;
+}
+.timer-circle {
+    display: block !important;
+    visibility: visible !important;
+    overflow: visible;
+}
+
+.timer-track {
+    stroke: #cccccc !important;
+    stroke-width: 12px !important;
+}
+
+/* Study Statistics */
+
+.stats-section {
+    max-width: 750px;
+    margin: 30px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.stats-section h2 {
+    color: #6c63ff;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.stats-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.stats-card {
+    flex: 1 1 150px;
+    padding: 20px;
+    background: #f3f0ff;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.stats-card h3 {
+    font-size: 14px;
+    color: #666;
+}
+
+.stats-card p {
+    font-size: 26px;
+    font-weight: bold;
+    color: #6c63ff;
+    margin: 10px 0 0;
+}
+
+/* Weekly Study Chart */
+
+.weekly-chart-section {
+    max-width: 750px;
+    margin: 30px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.weekly-chart-section h2 {
+    text-align: center;
+    color: #6c63ff;
+    margin-bottom: 25px;
+}
+
+.weekly-chart {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    gap: 12px;
+    min-height: 200px;
+    padding: 15px 5px 0;
+}
+
+.chart-day {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    height: 180px;
+}
+
+.chart-bar {
+    width: 65%;
+    min-height: 4px;
+    background: #8b83ff;
+    border-radius: 8px 8px 0 0;
+    transition: height 0.4s ease;
+}
+
+.chart-day span {
+    font-size: 13px;
+    color: #666;
+}
+
+.chart-day strong {
+    font-size: 12px;
+    color: #6c63ff;
+}
+/* Daily Study Goal */
+.goal-section {
+    max-width: 750px;
+    margin: 30px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.goal-section h2 {
+    color: #6c63ff;
+    margin-bottom: 10px;
+}
+
+.goal-input {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.goal-input input {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    width: 180px;
+}
+
+.goal-input button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #6c63ff;
+    color: white;
+    cursor: pointer;
+}
+
+.goal-progress {
+    width: 100%;
+    height: 14px;
+    background: #eee;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+#goalProgressFill {
+    width: 0%;
+    height: 100%;
+    background: #6c63ff;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+#goalStatus {
+    color: #666;
+    font-weight: 500;
+}
+/* Study Streak */
+.streak-section {
+    max-width: 750px;
+    margin: 30px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.streak-section h2 {
+    color: #6c63ff;
+    margin-bottom: 20px;
+}
+
+.streak-count {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    font-size: 24px;
+}
+
+.streak-count strong {
+    font-size: 45px;
+    color: #6c63ff;
+}
+
+.streak-count span:first-child {
+    font-size: 35px;
+}
+
+#streakMessage {
+    color: #777;
+    margin-top: 12px;
+}
+/* Achievement Badges */
+.achievement-section {
+    max-width: 750px;
+    margin: 30px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.achievement-section h2 {
+    color: #6c63ff;
+    margin-bottom: 10px;
+}
+
+.achievement-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.achievement-badge {
+    width: 130px;
+    padding: 18px 10px;
+    background: #f3f0ff;
+    border-radius: 14px;
+    text-align: center;
+}
+
+.achievement-badge .badge-icon {
+    font-size: 35px;
+    margin-bottom: 8px;
+}
+
+.achievement-badge h3 {
+    font-size: 14px;
+    color: #6c63ff;
+}
+
+.achievement-badge p {
+    font-size: 12px;
+    color: #777;
+}
+
+.achievement-badge.locked {
+    opacity: 0.4;
+    filter: grayscale(1);
+}
+/* Study Calendar */
+.calendar-section {
+    max-width: 750px;
+    margin: 30px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.calendar-section h2 {
+    color: #6c63ff;
+    margin-bottom: 10px;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.calendar-header button {
+    padding: 9px 15px;
+    border: none;
+    border-radius: 8px;
+    background: #6c63ff;
+    color: white;
+    cursor: pointer;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+}
+
+.calendar-day {
+    padding: 12px 5px;
+    background: #f3f0ff;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.calendar-day.studied {
+    background: #d9f7e5;
+    color: #21864b;
+    font-weight: bold;
+}
+
+.calendar-day.today {
+    border: 2px solid #6c63ff;
+}
+
+.calendar-day.weekday {
+    background: white;
+    color: #777;
+    font-weight: bold;
+}
+/* Export Study Report */
+.report-section {
+    max-width: 750px;
+    margin: 30px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.report-section h2 {
+    color: #6c63ff;
+    margin-bottom: 10px;
+}
+
+.report-section button {
+    margin-top: 15px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    background: #6c63ff;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.report-section button:hover {
+    background: #554bd8;
+}
+/* Dashboard Navigation */
+
+.dashboard-nav {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 25px auto;
+    padding: 12px;
+    max-width: 1100px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    white-space: nowrap;
+    scrollbar-width: thin;
+}
+
+.nav-btn {
+    padding: 10px 14px;
+    font-size: 13px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: #666;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.nav-btn:hover {
+    background: #f0edff;
+    color: #6c63ff;
+}
+
+.nav-btn.active {
+    background: #6c63ff;
+    color: white;
+    box-shadow: 0 3px 8px rgba(108, 99, 255, 0.25);
+}
+/* Dashboard Tab Sections */
+.tab-section {
+    display: none;
+}
+
+.tab-section.active {
+    display: block;
+}
+.tab-section {
+    width: 100%;
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 10px;
+}

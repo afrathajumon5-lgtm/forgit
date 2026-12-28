@@ -299,6 +299,31 @@ let timerInterval = null;
 let currentMode = "Focus Time";
 let completedSessions = Number(localStorage.getItem("completedSessions"))||0;
 
+// Daily Study Statistics
+
+let today = new Date().toLocaleDateString();
+
+let todaySessions = Number(
+    localStorage.getItem("todaySessions_" + today)
+) || 0;
+
+let todayStudyMinutes = Number(
+    localStorage.getItem("todayStudyMinutes_" + today)
+) || 0;
+
+function updateStudyStatistics() {
+    document.getElementById("todaySessions").textContent =
+        todaySessions;
+
+    document.getElementById("todayStudyTime").textContent =
+        todayStudyMinutes + " min";
+
+    document.getElementById("totalSessions").textContent =
+        completedSessions;
+}
+
+updateStudyStatistics();
+
 function updateTimerDisplay() {
     let minutes = Math.floor(timerSeconds / 60);
     let seconds = timerSeconds % 60;
@@ -306,6 +331,14 @@ function updateTimerDisplay() {
     document.getElementById("timerDisplay").textContent =
         String(minutes).padStart(2, "0") + ":" +
         String(seconds).padStart(2, "0");
+            let progress = timerSeconds / (selectedMinutes * 60);
+
+    let circumference = 2 * Math.PI * 85;
+
+    let offset = circumference * (1 - progress);
+
+    document.getElementById("timerProgress").style.strokeDashoffset =
+        offset;
 }
 
 function setTimer(minutes, mode) {
@@ -339,11 +372,35 @@ function startTimer() {
 
             if (currentMode === "Focus Time") {
                 completedSessions++;
+todaySessions++;
+todayStudyMinutes += selectedMinutes;
+const studyDate = new Date().toLocaleDateString();
 
+if (!studyDays.includes(studyDate)) {
+    studyDays.push(studyDate);
+    localStorage.setItem("studyDays", JSON.stringify(studyDays));
+}
+console.log("Saved Study Days:", studyDays);
+updateStudyStreak();
 localStorage.setItem("completedSessions", completedSessions);
+
+localStorage.setItem(
+    "todaySessions_" + today,
+    todaySessions
+);
+
+localStorage.setItem(
+    "todayStudyMinutes_" + today,
+    todayStudyMinutes
+);
 
 document.getElementById("sessionCount").textContent =
     completedSessions;
+
+updateStudyStatistics();
+updateWeeklyChart();
+updateGoalProgress();
+updateAchievements();
 
                 if (completedSessions % 4 === 0) {
                     document.getElementById("timerStatus").textContent =
@@ -415,3 +472,332 @@ function playTimerSound() {
     oscillator.stop(audioContext.currentTime + 0.8);
 }
 
+// Weekly Study Chart
+
+function updateWeeklyChart() {
+    const chart = document.getElementById("weeklyChart");
+    chart.innerHTML = "";
+
+    const todayDate = new Date();
+    const dayOfWeek = todayDate.getDay();
+    const mondayOffset = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
+
+    const weekStart = new Date(todayDate);
+    weekStart.setDate(todayDate.getDate() + mondayOffset);
+
+    let weeklyData = [];
+
+    for (let i = 0; i < 7; i++) {
+        const date = new Date(weekStart);
+        date.setDate(weekStart.getDate() + i);
+
+        const dateKey = date.toLocaleDateString();
+
+        const minutes = Number(
+            localStorage.getItem("todayStudyMinutes_" + dateKey)
+        ) || 0;
+
+        weeklyData.push({
+            day: date.toLocaleDateString("en-US", {
+                weekday: "short"
+            }),
+            minutes: minutes
+        });
+    }
+    const totalWeeklyMinutes = weeklyData.reduce(
+    (total, item) => total + item.minutes,
+    0
+);
+
+document.getElementById("weeklyTotal").textContent =
+    "Weekly Total: " + totalWeeklyMinutes + " min";
+    const maxMinutes = Math.max(
+        ...weeklyData.map(item => item.minutes),
+        60
+    );
+
+    weeklyData.forEach(item => {
+        const dayColumn = document.createElement("div");
+        dayColumn.className = "chart-day";
+
+        const value = document.createElement("strong");
+        value.textContent = item.minutes + " min";
+
+        const bar = document.createElement("div");
+        bar.className = "chart-bar";
+        bar.style.height =
+            Math.max((item.minutes / maxMinutes) * 130, 4) + "px";
+
+        const label = document.createElement("span");
+        label.textContent = item.day;
+
+        dayColumn.appendChild(value);
+        dayColumn.appendChild(bar);
+        dayColumn.appendChild(label);
+
+        chart.appendChild(dayColumn);
+    });
+}
+
+updateWeeklyChart();
+// Daily Study Goal
+
+let dailyGoal = Number(localStorage.getItem("dailyGoal")) || 0;
+
+function setStudyGoal() {
+    const input = document.getElementById("goalInput");
+    const goal = Number(input.value);
+
+    if (goal <= 0 || !Number.isFinite(goal)) {
+        alert("Please enter a valid study goal!");
+        return;
+    }
+
+    dailyGoal = goal;
+    localStorage.setItem("dailyGoal", dailyGoal);
+
+    input.value = "";
+    updateGoalProgress();
+}
+
+function updateGoalProgress() {
+    document.getElementById("goalText").textContent =
+        dailyGoal > 0 ? "Daily Goal: " + dailyGoal + " min" : "Daily Goal: Not Set";
+
+    const percentage = dailyGoal > 0
+        ? Math.min((todayStudyMinutes / dailyGoal) * 100, 100)
+        : 0;
+
+    document.getElementById("goalProgressFill").style.width =
+        percentage + "%";
+
+    document.getElementById("goalStatus").textContent =
+        dailyGoal > 0
+            ? todayStudyMinutes + " / " + dailyGoal + " min completed (" +
+              Math.round(percentage) + "%)"
+            : "Set your goal to get started!";
+}
+
+updateGoalProgress();
+// Study Streak Tracker
+
+let studyDays = JSON.parse(
+    localStorage.getItem("studyDays")
+) || [];
+
+function updateStudyStreak() {
+    const today = new Date();
+    let checkDate = new Date(today);
+
+    const todayKey = today.toLocaleDateString();
+    const yesterday = new Date(today);
+    yesterday.setDate(yesterday.getDate() - 1);
+
+    const yesterdayKey = yesterday.toLocaleDateString();
+
+    if (!studyDays.includes(todayKey) &&
+        !studyDays.includes(yesterdayKey)) {
+        document.getElementById("streakCount").textContent = 0;
+        document.getElementById("streakMessage").textContent =
+            "Start your study streak today!";
+        return;
+    }
+
+    if (!studyDays.includes(todayKey)) {
+        checkDate = yesterday;
+    }
+
+    let streak = 0;
+
+    while (studyDays.includes(checkDate.toLocaleDateString())) {
+        streak++;
+        checkDate.setDate(checkDate.getDate() - 1);
+    }
+
+    document.getElementById("streakCount").textContent = streak;
+
+    document.getElementById("streakMessage").textContent =
+        "Amazing! Keep your " + streak + "-day streak going! 🔥";
+}
+
+updateStudyStreak();
+// Achievement Badges
+
+const achievements = [
+    {
+        name: "First Focus",
+        description: "Complete 1 focus session",
+        icon: "🌱",
+        target: 1
+    },
+    {
+        name: "Getting Consistent",
+        description: "Complete 5 focus sessions",
+        icon: "🔥",
+        target: 5
+    },
+    {
+        name: "Study Star",
+        description: "Complete 10 focus sessions",
+        icon: "⭐",
+        target: 10
+    },
+    {
+        name: "Study Champion",
+        description: "Complete 25 focus sessions",
+        icon: "👑",
+        target: 25
+    }
+];
+
+function updateAchievements() {
+    const container = document.getElementById("achievementContainer");
+    container.innerHTML = "";
+
+    achievements.forEach(badge => {
+        const unlocked = completedSessions >= badge.target;
+
+        const badgeElement = document.createElement("div");
+        badgeElement.className = unlocked
+            ? "achievement-badge"
+            : "achievement-badge locked";
+
+        badgeElement.innerHTML = `
+            <div class="badge-icon">${badge.icon}</div>
+            <h3>${badge.name}</h3>
+            <p>${unlocked ? "Unlocked! 🎉" : badge.description}</p>
+        `;
+
+        container.appendChild(badgeElement);
+    });
+}
+
+updateAchievements();
+// Export Study Report
+
+function exportStudyReport() {
+    const report = `
+MY STUDY TRACKER REPORT
+========================
+
+Generated: ${new Date().toLocaleDateString()}
+
+DAILY STATISTICS
+----------------
+Today's Sessions: ${todaySessions}
+Today's Study Time: ${todayStudyMinutes} minutes
+Total Focus Sessions: ${completedSessions}
+
+STUDY GOAL
+----------
+Daily Goal: ${dailyGoal} minutes
+
+STUDY STREAK
+------------
+Current Streak: ${document.getElementById("streakCount").textContent} days
+
+ACHIEVEMENTS
+------------
+${achievements
+    .filter(badge => completedSessions >= badge.target)
+    .map(badge => badge.icon + " " + badge.name)
+    .join("\n") || "No achievements unlocked yet"}
+
+STUDY DAYS
+----------
+${studyDays.join("\n")}
+`;
+
+    const blob = new Blob([report], {
+        type: "text/plain"
+    });
+
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "My_Study_Report.txt";
+    link.click();
+
+    URL.revokeObjectURL(link.href);
+}
+// Study Calendar
+
+let calendarDate = new Date();
+
+function renderCalendar() {
+    const year = calendarDate.getFullYear();
+    const month = calendarDate.getMonth();
+
+    const firstDay = new Date(year, month, 1).getDay();
+    const totalDays = new Date(year, month + 1, 0).getDate();
+
+    document.getElementById("calendarMonth").textContent =
+        calendarDate.toLocaleDateString("en-US", {
+            month: "long",
+            year: "numeric"
+        });
+
+    const grid = document.getElementById("calendarGrid");
+    grid.innerHTML = "";
+
+    const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+    weekdays.forEach(day => {
+        const heading = document.createElement("div");
+        heading.className = "calendar-day weekday";
+        heading.textContent = day;
+        grid.appendChild(heading);
+    });
+
+    for (let i = 0; i < firstDay; i++) {
+        grid.appendChild(document.createElement("div"));
+    }
+
+    for (let day = 1; day <= totalDays; day++) {
+        const date = new Date(year, month, day);
+        const dateKey = date.toLocaleDateString();
+
+        const dayElement = document.createElement("div");
+        dayElement.className = "calendar-day";
+        dayElement.textContent = day;
+
+        if (studyDays.includes(dateKey)) {
+            dayElement.classList.add("studied");
+            dayElement.title = "Study completed!";
+        }
+
+        if (dateKey === new Date().toLocaleDateString()) {
+            dayElement.classList.add("today");
+        }
+
+        grid.appendChild(dayElement);
+    }
+}
+
+function changeMonth(direction) {
+    calendarDate.setMonth(calendarDate.getMonth() + direction);
+    renderCalendar();
+}
+
+renderCalendar();
+function showSection(sectionId) {
+    document.querySelectorAll(".tab-section").forEach(section => {
+        section.classList.remove("active");
+    });
+
+    if (sectionId === "overview") {
+        document.getElementById("overview").classList.add("active");
+        document.getElementById("overview-tasks").classList.add("active");
+    } else {
+        document.getElementById(sectionId).classList.add("active");
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(button => {
+        button.classList.remove("active");
+    });
+
+    const activeButton = document.querySelector(
+        `.nav-btn[onclick="showSection('${sectionId}')"]`
+    );
+
+    if (activeButton) activeButton.classList.add("active");
+}

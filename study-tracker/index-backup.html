@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Study Tracker</title>
+        <link rel="stylesheet" href="style.css">
+        </head>
+    <body>
+        <h1>My Study Tracker</h1>
+        <p>Organize your study tasks!</p>
+        <div class="dashboard">
+            <div class="card">
+    <div class="card-icon total-icon">📘</div>
+    <div>
+        <h3>Total subjects</h3>
+        <p id="totalCount">0</p>
+    </div>
+</div>
+            <div class="card">
+    <div class="card-icon completed-icon">✓</div>
+    <div>
+        <h3>Completed subjects</h3>
+        <p id="completedCount">0</p>
+    </div>
+</div>
+           <div class="card">
+    <div class="card-icon pending-icon">◷</div>
+    <div>
+        <h3>Pending subjects</h3>
+        <p id="pendingCount">0</p>
+    </div>
+</div>
+
+
+<div class="pomodoro-section">
+    <h2>🍅 Focus Timer</h2>
+    <p>Stay focused and make your study time count!</p>
+
+    <div class="timer-modes">
+        <button onclick="setTimer(25, 'Focus Time')">Focus</button>
+        <button onclick="setTimer(5, 'Short Break')">Short Break</button>
+        <button onclick="setTimer(15, 'Long Break')">Long Break</button>
+    </div>
+
+    
+<div class="timer-ring">
+    <svg class="timer-circle" viewBox="0 0 200 200">
+        <circle
+            class="timer-track"
+            cx="100"
+            cy="100"
+            r="85">
+        </circle>
+
+        <circle
+            id="timerProgress"
+            class="timer-progress"
+            cx="100"
+            cy="100"
+            r="85">
+        </circle>
+    </svg>
+
+    <div id="timerDisplay">25:00</div>
+</div>
+
+
+    <div class="timer-buttons">
+        <button onclick="startTimer()">Start</button>
+        <button onclick="pauseTimer()">Pause</button>
+        <button onclick="resetTimer()">Reset</button>
+    </div>
+
+    <p id="timerStatus">Ready to focus?</p>
+    <p class="session-counter">
+    Completed Focus Sessions: 
+    <span id="sessionCount">0</span>
+</p>
+</div>
+
+</div>
+
+
+<!-- Daily Study Statistics -->
+
+<div class="stats-section">
+    <h2>📊 Study Statistics</h2>
+
+    <div class="stats-container">
+
+        <div class="stats-card">
+            <h3>Today's Sessions</h3>
+            <p id="todaySessions">0</p>
+        </div>
+
+        <div class="stats-card">
+            <h3>Today's Study Time</h3>
+            <p id="todayStudyTime">0 min</p>
+        </div>
+
+        <div class="stats-card">
+            <h3>Total Sessions</h3>
+            <p id="totalSessions">0</p>
+        </div>
+
+    </div>
+</div>
+<!-- Daily Study Goal -->
+<div class="goal-section">
+    <h2>🎯 Daily Study Goal</h2>
+    <p>Set a daily study-time target!</p>
+
+    <div class="goal-input">
+        <input
+            type="number"
+            id="goalInput"
+            placeholder="Enter minutes"
+            min="1"
+        >
+        <button onclick="setStudyGoal()">Set Goal</button>
+    </div>
+
+    <h3 id="goalText">Daily Goal: Not Set</h3>
+
+    <div class="goal-progress">
+        <div id="goalProgressFill"></div>
+    </div>
+
+    <p id="goalStatus">Set your goal to get started!</p>
+</div>
+<!-- Study Streak -->
+<div class="streak-section">
+    <h2>🔥 Study Streak</h2>
+    <div class="streak-count">
+        <span>🔥</span>
+        <strong id="streakCount">0</strong>
+        <span>Days</span>
+    </div>
+    <p id="streakMessage">Start your study streak today!</p>
+</div>
+<!-- Achievement Badges -->
+<div class="achievement-section">
+    <h2>🏆 Achievement Badges</h2>
+    <p>Celebrate your study milestones!</p>
+
+    <div class="achievement-container" id="achievementContainer">
+    </div>
+</div>
+<!-- Study Calendar -->
+<div class="calendar-section">
+    <h2>📅 Study Calendar</h2>
+    <p>Track your study activity day by day!</p>
+
+    <div class="calendar-header">
+        <button onclick="changeMonth(-1)">❮</button>
+        <h3 id="calendarMonth"></h3>
+        <button onclick="changeMonth(1)">❯</button>
+    </div>
+
+    <div class="calendar-grid" id="calendarGrid">
+    </div>
+</div>
+<!-- Export Study Report -->
+<div class="report-section">
+    <h2>📤 Export Study Report</h2>
+    <p>Download your personal study progress report.</p>
+
+    <button onclick="exportStudyReport()">
+        Download Study Report
+    </button>
+</div>
+<!-- Weekly Study Chart -->
+
+<div class="weekly-chart-section">
+    <h2>📈 Weekly Study Activity</h2>
+    <p id="weeklyTotal">Weekly Total: 0 min</p>
+
+    <div class="weekly-chart" id="weeklyChart">
+    </div>
+</div>
+
+        <div class="progress-section">
+    <h3>Study Progress</h3>
+
+    <div class="progress-bar">
+        <div id="progressFill"></div>
+    </div>
+
+    <p id="progressText">0% Completed</p>
+</div>
+        <input type="text" id="subjectInput" placeholder="Enter a subject">
+        <button onclick="addSubject()">Add Subject</button>
+        <button onclick="clearAllSubjects()" id="clearAllBtn">
+    Clear All
+</button>
+        <input type="text" id="searchInput" placeholder="Search subjects..." oninput="searchSubjects()">
+        <div class="task-filters">
+    <button onclick="setTaskFilter('all')">All Tasks</button>
+    <button onclick="setTaskFilter('pending')">Pending</button>
+    <button onclick="setTaskFilter('completed')">Completed</button>
+</div>
+
+<ul id="subjectList"></ul>
+        <script src="script.js"></script>
+    </body>
+</html>
