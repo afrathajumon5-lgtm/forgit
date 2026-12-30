@@ -2,8 +2,7 @@
 # 📚 Study Tracker
 ## 🌐 Live Demo
 
-[Click here to use Study Tracker](https://afrathajumon5-lgtm.github.io/forgit/study-tracker/)
-
+[Click here to use Study Tracker](https://afrathajumon5-lgtm.github.io/forgit/)
 A simple and user-friendly Study Tracker web application that helps students organize their subjects, manage study tasks, and track their study progress.
 
 ## ✨ Features
