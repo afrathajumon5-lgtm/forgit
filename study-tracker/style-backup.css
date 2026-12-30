@@ -1,0 +1,1427 @@
+* {
+    box-sizing: border-box;
+}
+body{
+    font-family:Arial, sans-sherif;
+    background-color: #f4f0ff;
+    text-align: center;
+    padding: 50px;
+    color: #333;
+
+}
+h1 {
+ color: #7656c9;
+}
+P {
+    color: #666;
+}
+ input {
+    
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+ }
+ button {
+    padding:12px 18px;
+    background-color: #7656c9;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+ }
+ button:hover {
+    background-color: #5e40ad;
+ }
+ .completed {
+    text-decoration: line-through;
+    color:grey;
+ }
+ .progress-section {
+    margin: 25px auto;
+    max-width: 500px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 20px;
+    background-color: #e2dcf5;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progressFill {
+    width: 0%;
+    height: 100%;
+    background-color: #7656c9;
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+#progressText {
+    color: #7656c9;
+    font-weight: bold;
+}
+.progress-section {
+    background: white;
+    max-width: 500px;
+    margin: 25px auto;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(118, 86, 201, 0.1);
+}
+
+.progress-bar {
+    height: 14px;
+    background: #e9e2f9;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progressFill {
+    height: 100%;
+    background: linear-gradient(90deg, #a78bfa, #7656c9);
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+#progressText {
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+body {
+    max-width: 900px;
+    margin: auto;
+}
+
+.dashboard {
+    margin-top: 35px;
+    margin-bottom: 35px;
+}
+
+input[type="checkbox"] {
+    accent-color: #7656c9;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+#subjectList li {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#subjectList li:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(118, 86, 201, 0.12);
+}
+
+#subjectList li button {
+    background-color: #ff718d;
+    color: white;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+#subjectList li button:hover {
+    background-color: #e65373;
+}
+
+button {
+    transition: transform 0.2s ease;
+}
+
+button:hover {
+    transform: scale(1.03);
+}
+
+input[type="text"] {
+    outline: none;
+    transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+input[type="text"]:focus {
+    border-color: #7656c9;
+    box-shadow: 0 0 0 3px rgba(118, 86, 201, 0.12);
+}
+/* Task Section */
+#subjectList li div {
+    width: 100%;
+    margin-top: 15px;
+    padding: 12px;
+    background-color: #f8f5ff;
+    border-radius: 10px;
+}
+
+/* Task List */
+#subjectList li ul {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0;
+}
+
+/* Each Task */
+#subjectList li ul li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 8px;
+    box-shadow: none;
+}
+
+/* Task Input */
+#subjectList li div input[type="text"] {
+    width: 65%;
+    margin-top: 8px;
+}
+
+/* Task Button */
+#subjectList li div button {
+    margin-left: 5px;
+    padding: 9px 12px;
+}
+/* Task Status Badges */
+.status-completed {
+    color: #228b55;
+    background-color: #e4f7eb;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.status-overdue {
+    color: #d93045;
+    background-color: #ffe5e9;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.status-today {
+    color: #c47713;
+    background-color: #fff0d4;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.status-upcoming {
+    color: #6650bb;
+    background-color: #eee8ff;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+#subjectList li ul li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+#subjectList li ul li span {
+    flex: 1;
+}
+
+#subjectList li ul li button {
+    padding: 7px 12px;
+    font-size: 13px;
+}
+
+.task-filters {
+    display: flex;
+    gap: 10px;
+    margin: 15px 0;
+    flex-wrap: wrap;
+}
+
+.task-filters button {
+    background-color: #8064d6;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.task-filters button:hover {
+    background-color: #6749bd;
+}
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .card {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    #subjectList li {
+        flex-wrap: wrap;
+    }
+
+    #subjectList li div {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    #subjectList li div input[type="text"] {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    #subjectList li div button {
+        margin-top: 8px;
+    }
+
+    .task-filters button {
+        flex: 1;
+    }
+}
+.dashboard {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 25px auto;
+}
+
+.dashboard .card {
+    display: flex;
+    flex: 1 1 180px;
+    max-width: 250px;
+    align-items: center;
+    gap: 15px;
+    background: white;
+    padding: 22px;
+    border-radius: 15px;
+    text-align: left;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.card-icon {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.total-icon {
+    background: #e5f0ff;
+    color: #3979d6;
+}
+
+.completed-icon {
+    background: #e3f7eb;
+    color: #26965c;
+}
+
+.pending-icon {
+    background: #fff0df;
+    color: #d88932;
+}
+
+.dashboard .card h3 {
+    font-size: 14px;
+    margin: 0 0 8px;
+    color: #666;
+}
+
+.dashboard .card p {
+    font-size: 25px;
+    font-weight: bold;
+    margin: 0;
+    color: #333;
+}
+#subjectList .empty-message {
+    list-style: none;
+    display: block;
+    text-align: center;
+    background: transparent;
+    box-shadow: none;
+    padding: 20px;
+    width: 100%;
+}
+#subjectList {
+    list-style: none;
+    padding: 0;
+    max-width: 900px;
+    margin: 20px auto;
+}
+
+#subjectList > li:not(.empty-message) {
+    background: white;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+#subjectList > li > span {
+    font-weight: bold;
+    font-size: 18px;
+}
+.task-section {
+    width: 100%;
+    margin-top: 15px;
+    padding: 15px;
+    background-color: #f8f5ff;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+.task-section input[type="text"],
+.task-section input[type="date"] {
+    padding: 10px;
+    margin: 5px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+#subjectList {
+    list-style: none !important;
+    padding: 0;
+    margin: 20px auto;
+}
+
+#subjectList > li:not(.empty-message) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 90%;
+    margin: 20px auto;
+    padding: 20px;
+    box-sizing: border-box;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+#subjectList > li > input[type="checkbox"] {
+    margin: 0;
+}
+
+#subjectList > li > .task-section {
+    flex-basis: 100%;
+}
+#subjectList button {
+    border: none;
+    background-color: #8064d6;
+    color: white;
+    padding: 9px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#subjectList button:hover {
+    background-color: #6749bd;
+    transform: translateY(-2px);
+}
+
+#subjectList input[type="checkbox"] {
+    accent-color: #8064d6;
+    cursor: pointer;
+}
+#subjectList > li > button,
+#subjectList .task-section button {
+    background-color: #8064d6;
+    color: white;
+    border: none;
+}
+
+#subjectList > li > button:hover,
+#subjectList .task-section button:hover {
+    background-color: #6749bd;
+}
+
+/* Pomodoro Timer */
+
+.pomodoro-section {
+    background: white;
+    max-width: 400px;
+    margin: 30px auto;
+    padding: 25px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.pomodoro-section h2 {
+    color: #6c63ff;
+    margin-bottom: 8px;
+}
+
+.pomodoro-section p {
+    color: #777;
+}
+
+#timerDisplay {
+    font-size: 55px;
+    font-weight: bold;
+    color: #6c63ff;
+    margin: 20px 0;
+}
+
+.timer-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.timer-buttons button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #6c63ff;
+    color: white;
+    cursor: pointer;
+}
+
+.timer-buttons button:hover {
+    background: #554bd8;
+}
+
+#timerStatus {
+    margin-top: 15px;
+    font-weight: 500;
+}
+
+/* Circular Timer */
+
+.timer-ring {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    margin: 20px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.timer-circle {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.timer-track,
+.timer-progress {
+    fill: none;
+    stroke-width: 10;
+}
+
+.timer-track {
+    stroke: #e8e8f5;
+}
+
+.timer-progress {
+    stroke: #6c63ff;
+    stroke-linecap: round;
+    stroke-dasharray: 534.07;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.5s linear;
+}
+
+.timer-ring #timerDisplay {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    font-size: 38px;
+    color: #6c63ff;
+    font-weight: bold;
+}
+.timer-circle {
+    display: block !important;
+    visibility: visible !important;
+    overflow: visible;
+}
+
+.timer-track {
+    stroke: #cccccc !important;
+    stroke-width: 12px !important;
+}
+
+/* Study Statistics */
+
+.stats-section {
+    max-width: 750px;
+    margin: 30px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.stats-section h2 {
+    color: #6c63ff;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.stats-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.stats-card {
+    flex: 1 1 150px;
+    padding: 20px;
+    background: #f3f0ff;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.stats-card h3 {
+    font-size: 14px;
+    color: #666;
+}
+
+.stats-card p {
+    font-size: 26px;
+    font-weight: bold;
+    color: #6c63ff;
+    margin: 10px 0 0;
+}
+
+/* Weekly Study Chart */
+
+.weekly-chart-section {
+    max-width: 750px;
+    margin: 30px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.weekly-chart-section h2 {
+    text-align: center;
+    color: #6c63ff;
+    margin-bottom: 25px;
+}
+
+.weekly-chart {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    gap: 12px;
+    min-height: 200px;
+    padding: 15px 5px 0;
+}
+
+.chart-day {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    height: 180px;
+}
+
+.chart-bar {
+    width: 65%;
+    min-height: 4px;
+    background: #8b83ff;
+    border-radius: 8px 8px 0 0;
+    transition: height 0.4s ease;
+}
+
+.chart-day span {
+    font-size: 13px;
+    color: #666;
+}
+
+.chart-day strong {
+    font-size: 12px;
+    color: #6c63ff;
+}
+/* Daily Study Goal */
+.goal-section {
+    max-width: 750px;
+    margin: 30px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.goal-section h2 {
+    color: #6c63ff;
+    margin-bottom: 10px;
+}
+
+.goal-input {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.goal-input input {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    width: 180px;
+}
+
+.goal-input button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #6c63ff;
+    color: white;
+    cursor: pointer;
+}
+
+.goal-progress {
+    width: 100%;
+    height: 14px;
+    background: #eee;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+#goalProgressFill {
+    width: 0%;
+    height: 100%;
+    background: #6c63ff;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+#goalStatus {
+    color: #666;
+    font-weight: 500;
+}
+/* Study Streak */
+.streak-section {
+    max-width: 750px;
+    margin: 30px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.streak-section h2 {
+    color: #6c63ff;
+    margin-bottom: 20px;
+}
+
+.streak-count {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    font-size: 24px;
+}
+
+.streak-count strong {
+    font-size: 45px;
+    color: #6c63ff;
+}
+
+.streak-count span:first-child {
+    font-size: 35px;
+}
+
+#streakMessage {
+    color: #777;
+    margin-top: 12px;
+}
+/* Achievement Badges */
+.achievement-section {
+    max-width: 750px;
+    margin: 30px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.achievement-section h2 {
+    color: #6c63ff;
+    margin-bottom: 10px;
+}
+
+.achievement-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.achievement-badge {
+    width: 130px;
+    padding: 18px 10px;
+    background: #f3f0ff;
+    border-radius: 14px;
+    text-align: center;
+}
+
+.achievement-badge .badge-icon {
+    font-size: 35px;
+    margin-bottom: 8px;
+}
+
+.achievement-badge h3 {
+    font-size: 14px;
+    color: #6c63ff;
+}
+
+.achievement-badge p {
+    font-size: 12px;
+    color: #777;
+}
+
+.achievement-badge.locked {
+    opacity: 0.4;
+    filter: grayscale(1);
+}
+/* Study Calendar */
+.calendar-section {
+    max-width: 750px;
+    margin: 30px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.calendar-section h2 {
+    color: #6c63ff;
+    margin-bottom: 10px;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.calendar-header button {
+    padding: 9px 15px;
+    border: none;
+    border-radius: 8px;
+    background: #6c63ff;
+    color: white;
+    cursor: pointer;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+}
+
+.calendar-day {
+    padding: 12px 5px;
+    background: #f3f0ff;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.calendar-day.studied {
+    background: #d9f7e5;
+    color: #21864b;
+    font-weight: bold;
+}
+
+.calendar-day.today {
+    border: 2px solid #6c63ff;
+}
+
+.calendar-day.weekday {
+    background: white;
+    color: #777;
+    font-weight: bold;
+}
+/* Export Study Report */
+.report-section {
+    max-width: 750px;
+    margin: 30px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.report-section h2 {
+    color: #6c63ff;
+    margin-bottom: 10px;
+}
+
+.report-section button {
+    margin-top: 15px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    background: #6c63ff;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.report-section button:hover {
+    background: #554bd8;
+}
+/* Dashboard Navigation */
+
+.dashboard-nav {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 25px auto;
+    padding: 12px;
+    max-width: 1100px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    white-space: nowrap;
+    scrollbar-width: thin;
+}
+
+.nav-btn {
+    padding: 10px 14px;
+    font-size: 13px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: #666;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.nav-btn:hover {
+    background: #f0edff;
+    color: #6c63ff;
+}
+
+.nav-btn.active {
+    background: #6c63ff;
+    color: white;
+    box-shadow: 0 3px 8px rgba(108, 99, 255, 0.25);
+}
+/* Dashboard Tab Sections */
+.tab-section {
+    display: none;
+}
+
+.tab-section.active {
+    display: block;
+}
+.tab-section {
+    width: 100%;
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 10px;
+}
+/* ===== SINGLE SCREEN DASHBOARD REDESIGN ===== */
+
+body {
+    max-width: none;
+    width: 100%;
+    margin: 0;
+    padding: 12px 18px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    align-items: start;
+}
+
+body h1,
+body > p {
+    grid-column: 1 / -1;
+    margin: 4px 0;
+}
+
+.dashboard-nav {
+    display: none;
+}
+
+.tab-section {
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 8px;
+}
+
+#overview {
+    grid-column: span 2;
+}
+
+#focus,
+#statistics,
+#goals,
+#achievements,
+#calendar,
+#reports {
+    grid-column: span 1;
+}
+
+#overview-tasks {
+    grid-column: 1 / -1;
+}
+/* ===== LIGHT BLUE THEME ===== */
+
+body {
+    background-color: #edf7ff;
+}
+
+h1 {
+    color: #2476b9;
+}
+
+button {
+    background-color: #5aa9e6;
+    color: white;
+    border: none;
+    border-radius: 6px;
+}
+
+button:hover {
+    background-color: #3588cc;
+}
+
+.card,
+.stats-card,
+.pomodoro-section,
+.stats-section,
+.weekly-chart-section,
+.goal-section,
+.streak-section,
+.achievement-section,
+.calendar-section,
+.report-section,
+.progress-section {
+    background-color: #ffffff;
+}
+
+.nav-btn.active {
+    background-color: #5aa9e6;
+}
+
+#progressFill,
+#goalProgressFill {
+    background-color: #5aa9e6;
+}
+
+#timerProgress {
+    stroke: #5aa9e6;
+}
+/* ===== COMPACT DASHBOARD SPACING ===== */
+
+body {
+    gap: 10px;
+    padding: 15px;
+}
+
+body > .tab-section {
+    padding: 12px;
+    min-width: 0;
+}
+
+#overview {
+    grid-column: span 2;
+}
+
+#focus,
+#statistics {
+    grid-column: span 1;
+}
+
+#goals,
+#achievements,
+#calendar,
+#reports {
+    grid-column: span 1;
+}
+
+#overview-tasks {
+    grid-column: 1 / -1;
+}
+
+#overview-tasks .progress-section {
+    max-width: 100%;
+    margin: 5px auto 12px;
+}
+
+#overview-tasks #subjectList {
+    max-width: 100%;
+    margin: 10px auto;
+}
+/* ===== FINAL BLUE COLOUR OVERRIDES ===== */
+
+h2, h3 {
+    color: #2476b9 !important;
+}
+
+button,
+.task-filters button {
+    background: #5aa9e6 !important;
+    color: white !important;
+    border-color: #5aa9e6 !important;
+}
+
+button:hover {
+    background: #3588cc !important;
+}
+
+#progressFill,
+#goalProgressFill {
+    background: #5aa9e6 !important;
+}
+
+#timerProgress {
+    stroke: #5aa9e6 !important;
+}
+
+#progressText,
+#goalStatus,
+#goalText {
+    color: #2476b9;
+}
+/* ===== MODERN TYPOGRAPHY ===== */
+
+body {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    color: #26374a;
+    letter-spacing: 0.2px;
+    line-height: 1.5;
+}
+
+h1 {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -1.2px;
+    color: #2476b9;
+}
+
+h2 {
+    font-size: 20px;
+    font-weight: 750;
+    letter-spacing: -0.5px;
+}
+
+h3 {
+    font-size: 15px;
+    font-weight: 650;
+}
+
+p {
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+button {
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}
+
+input {
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.card p,
+.stats-card p {
+    font-size: 22px;
+    font-weight: 750;
+}
+/* ===== BETTER TEXT HIERARCHY ===== */
+
+h1 {
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 2px;
+}
+
+h2 {
+    font-size: 19px;
+    font-weight: 700;
+}
+
+h3 {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+p {
+    font-size: 13px;
+}
+
+.card,
+.stats-card {
+    padding: 18px;
+}
+
+.card p,
+.stats-card p {
+    font-size: 24px;
+    font-weight: 800;
+    color: #2476b9;
+}
+/* ===== MODERN CARD DESIGN ===== */
+
+.dashboard .card,
+.pomodoro-section,
+.stats-section,
+.weekly-chart-section,
+.goal-section,
+.streak-section,
+.achievement-section,
+.calendar-section,
+.report-section,
+.progress-section,
+#subjectList > li {
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid #dceeff;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(45, 110, 170, 0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.dashboard .card:hover,
+.pomodoro-section:hover,
+.goal-section:hover,
+.streak-section:hover,
+.calendar-section:hover,
+.report-section:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(45, 110, 170, 0.14);
+}
+
+h1 {
+    letter-spacing: -1px;
+}
+
+h2, h3 {
+    letter-spacing: -0.4px;
+}
+/* ===== GEN Z AESTHETIC TOUCH ===== */
+
+/* Gradient heading */
+h1 {
+    background: linear-gradient(90deg, #2476b9, #63b8ed);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Soft gradient cards */
+.dashboard .card,
+.pomodoro-section,
+.stats-section,
+.goal-section,
+.streak-section,
+.achievement-section,
+.calendar-section,
+.report-section {
+    background: linear-gradient(145deg, #ffffff, #f3f9ff);
+    border: 1px solid #d9ecff;
+    border-radius: 20px;
+}
+
+/* Modern pill buttons */
+button {
+    border-radius: 10px !important;
+    padding: 9px 15px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(50, 130, 190, 0.2);
+}
+
+/* Modern input fields */
+input {
+    border: 1px solid #c9def2;
+    border-radius: 10px;
+    padding: 9px 12px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus {
+    border-color: #5aa9e6;
+    box-shadow: 0 0 0 3px rgba(90, 169, 230, 0.15);
+}
+
+/* Softer task cards */
+#subjectList > li {
+    border-radius: 16px;
+    border: 1px solid #dcecff;
+    margin-bottom: 12px;
+}
+/* ===== TIMER DISPLAY POLISH ===== */
+
+#timerDisplay {
+    font-family: 'Inter', sans-serif;
+    font-size: 38px;
+    font-weight: 800;
+    color: #2476b9;
+    letter-spacing: -1.5px;
+}
+
+.timer-ring {
+    margin: 20px auto;
+}
+
+.timer-circle {
+    filter: drop-shadow(0 4px 8px rgba(70, 150, 210, 0.12));
+}
+/* ===== TIMER COLOUR CONSISTENCY ===== */
+
+#timerDisplay {
+    color: #2476b9 !important;
+}
+
+#timerProgress {
+    stroke: #5aa9e6 !important;
+}
+
+.timer-track {
+    stroke: #dceeff;
+}
+/* ===== BALANCED DASHBOARD GRID ===== */
+
+body {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    align-items: start;
+}
+
+/* Subject overview */
+#overview {
+    grid-column: span 2;
+}
+
+#overview .dashboard {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 12px;
+}
+
+#overview .dashboard .card {
+    flex: 1 1 130px;
+    max-width: none;
+}
+
+/* Feature cards */
+#focus,
+#statistics,
+#goals,
+#achievements,
+#calendar,
+#reports {
+    grid-column: span 1;
+    min-width: 0;
+}
+
+/* Remove unnecessary width restrictions */
+.pomodoro-section,
+.stats-section,
+.goal-section,
+.streak-section,
+.achievement-section,
+.calendar-section,
+.report-section {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 18px;
+}
+
+/* Subject management */
+#overview-tasks {
+    grid-column: 1 / -1;
+}
+/* ===== COMPACT FEATURE CARDS ===== */
+
+.pomodoro-section,
+.stats-section,
+.goal-section,
+.streak-section,
+.achievement-section,
+.calendar-section,
+.report-section {
+    padding: 16px;
+    border-radius: 20px;
+}
+
+.pomodoro-section h2,
+.stats-section h2,
+.goal-section h2,
+.streak-section h2,
+.achievement-section h2,
+.calendar-section h2,
+.report-section h2 {
+    margin-top: 5px;
+    margin-bottom: 10px;
+}
+
+.timer-ring {
+    margin: 10px auto;
+}
+
+.timer-buttons {
+    margin-top: 10px;
+}
+
+.session-counter {
+    margin-bottom: 5px;
+}
+
+.weekly-chart-section {
+    padding: 12px;
+    margin-top: 12px;
+    min-height: 150px;
+}
+
+.goal-section,
+.report-section {
+    min-height: 150px;
+}
